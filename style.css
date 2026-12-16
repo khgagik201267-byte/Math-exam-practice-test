@@ -139,6 +139,9 @@ textarea[readonly],.ans[readonly]{opacity:.85}
 
 .foot{border-top:1px solid var(--line);background:var(--card);color:var(--mute);text-align:center;padding:22px max(5vw,16px) 30px;font-size:15px}
 .foot b{color:var(--ink)}
+.foot a{color:var(--v);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.foot a:hover,.foot a:focus-visible{color:#13b5c9}
+.byline{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 14px;font-size:14px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:20;padding:14px 24px;border-radius:16px;font-weight:800;font-size:18px;color:#fff;background:var(--v);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
