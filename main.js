@@ -1276,9 +1276,12 @@ if (typeof document !== 'undefined') {
       renderMathInElement(el, { delimiters: [{ left: '\\(', right: '\\)', display: false }], throwOnError: false, strict: false });
   };
 
-  /* Numbers typed by the student: "-2", "0,5", "0.5", "3/4" */
+  /* Numbers typed by the student: "-2", "+3", "0,5", "0.5", "3/4", "1 1/2" */
   function parseNum(s) {
-    s = String(s).replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-');
+    s = String(s).trim().replace(/,/g, '.').replace(/[−–]/g, '-').replace(/^\+\s*/, '');
+    const mixed = s.match(/^(-?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if (mixed) return +mixed[4] ? (mixed[1] ? -1 : 1) * (+mixed[2] + +mixed[3] / +mixed[4]) : NaN;
+    s = s.replace(/\s/g, '');
     const m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
     if (m) return +m[2] ? +m[1] / +m[2] : NaN;
     return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN;
@@ -1331,7 +1334,7 @@ if (typeof document !== 'undefined') {
         if (q.t === 'mc') { const c = document.querySelector(`input[name=r${i}]:checked`); if (c) a[i] = +c.value; }
         else { const v = $('t' + i).value; if (v) a[i] = v; }
       });
-      localStorage.setItem(SKEY, JSON.stringify({ v: cur, end: endAt, done, a, c: Object.keys(checked).map(Number), m: manual }));
+      localStorage.setItem(SKEY, JSON.stringify({ v: cur, end: endAt, done, left: sec, a, c: Object.keys(checked).map(Number), m: manual }));
     } catch (e) {}
   }
   function best() { try { return JSON.parse(localStorage.getItem(BKEY) || '{}'); } catch (e) { return {}; } }
@@ -1380,7 +1383,8 @@ if (typeof document !== 'undefined') {
     }
     prog(); drawGrid();
     const step = () => { if (done) return; sec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000)); drawT(); if (!sec) submit(true); };
-    if (st && st.done) submit(true); else { step(); tick = setInterval(step, 1000); }
+    if (st && st.done) { sec = typeof st.left === 'number' ? st.left : 0; drawT(); submit(true); }
+    else { step(); tick = setInterval(step, 1000); }
     save();
   }
   function prog() {
