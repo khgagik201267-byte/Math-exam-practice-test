@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Մաթեմատիկա  · 40 տարբերակ</title>
+<meta name="description" content="Մաթեմատիկայի տարբերակված ստուգարքի պատրաստություն․ 40 տարբերակ, 25 հարց, 100 միավոր։">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+
+<header class="hero"><div class="in">
+  <h1>Մաթեմատիկայի ստուգարքի պատրաստություն</h1>
+  <p>40 խառը տարբերակ, ամեն մեկում 25 հարց և 100 միավոր, 90 րոպե։ Թեստերն ու կարճ պատասխանները ստուգվում են ավտոմատ, իսկ խնդիրների համար կտեսնես լրիվ լուծումը և ինքդ կգնահատես քո աշխատանքը։ Ամեն հարցի տակ սեղմիր «Ստուգել»։</p>
+  <div class="pills">
+    <span class="pill">1–15 · Թեստ · 3 միավոր</span>
+    <span class="pill">16–20 · Կարճ պատասխան · 4 միավոր</span>
+    <span class="pill">21–25 · Խնդիր · 7 միավոր</span>
+  </div>
+  <details class="topics-box">
+    <summary>Ստուգարքի 9 թեմաները</summary>
+    <ol id="topics"></ol>
+  </details>
+  <div class="who"><input id="who" placeholder="Անուն, ազգանուն" autocomplete="name"></div>
+  <div class="grid" id="grid"></div>
+</div></header>
+
+<div class="bar"><div class="in">
+  <b id="vname">Տարբերակ 1</b>
+  <div class="prog"><i id="pbar"></i></div>
+  <span id="pcount" class="pcount">0/25</span>
+  <span class="timer" id="timer">90:00</span>
+</div></div>
+
+<main>
+  <details class="sheet" id="sheet">
+    <summary>📐 Բանաձևերի թերթիկ</summary>
+    <div class="sheet-grid">
+      <section>
+        <h3>Արմատներ</h3>
+        <p>\(\sqrt{ab}=\sqrt a\cdot\sqrt b,\quad \sqrt{a^2}=|a|\)</p>
+        <p>\(\dfrac{1}{\sqrt a-\sqrt b}=\dfrac{\sqrt a+\sqrt b}{a-b}\)</p>
+      </section>
+      <section>
+        <h3>Աստիճան</h3>
+        <p>\(a^{\frac mn}=\sqrt[n]{a^m},\quad a^{-x}=\dfrac{1}{a^x}\)</p>
+        <p>\(a^x a^y=a^{x+y},\ \ \dfrac{a^x}{a^y}=a^{x-y},\ \ (a^x)^y=a^{xy}\)</p>
+      </section>
+      <section>
+        <h3>Կրճատ բազմապատկում</h3>
+        <p>\((a\pm b)^2=a^2\pm2ab+b^2,\quad a^2-b^2=(a-b)(a+b)\)</p>
+        <p>\(a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)\)</p>
+      </section>
+      <section>
+        <h3>Եռանկյունաչափություն</h3>
+        <p>\(\sin^2\alpha+\cos^2\alpha=1,\quad \sin2\alpha=2\sin\alpha\cos\alpha\)</p>
+        <p>\(\cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha\)</p>
+        <p>\(\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta\)</p>
+        <p>\(\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta\)</p>
+        <p>\(\operatorname{tg}(\alpha\pm\beta)=\dfrac{\operatorname{tg}\alpha\pm\operatorname{tg}\beta}{1\mp\operatorname{tg}\alpha\operatorname{tg}\beta},\ \ \operatorname{tg}2\alpha=\dfrac{2\operatorname{tg}\alpha}{1-\operatorname{tg}^2\alpha}\)</p>
+      </section>
+      <section>
+        <h3>Գծային ֆունկցիա և ձևափոխություններ</h3>
+        <p>\(y=kx+b\)՝ \(k>0\) աճող, \(k<0\) նվազող, զուգահեռ ուղիղներ՝ նույն \(k\)</p>
+        <p>\(f(x-a)\)՝ \(a\)-ով աջ, \(f(x)+b\)՝ \(b\)-ով վերև</p>
+        <p>\(-f(x)\)՝ \(Ox\)-ի նկատմամբ, \(f(-x)\)՝ \(Oy\)-ի նկատմամբ</p>
+      </section>
+      <section>
+        <h3>Քառակուսային ֆունկցիա</h3>
+        <p>\(y=ax^2+bx+c,\quad x_0=-\dfrac{b}{2a},\quad D=b^2-4ac\)</p>
+        <p>\(x_{1,2}=\dfrac{-b\pm\sqrt D}{2a},\quad x_1+x_2=-\dfrac ba,\ \ x_1x_2=\dfrac ca\)</p>
+        <p>\([m;n]\) հատվածում՝ համեմատիր \(y(m)\), \(y(n)\) և \(y(x_0)\), եթե \(x_0\in[m;n]\)</p>
+      </section>
+      <section>
+        <h3>Պրիզմա</h3>
+        <p>\(S_{\text{կողմ}}=P\cdot h\) (ուղիղ պրիզմա)</p>
+        <p>\(S_{\text{լրիվ}}=S_{\text{կողմ}}+2S_{\text{հիմք}},\quad V=S_{\text{հիմք}}\cdot h\)</p>
+        <p>Ուղղանկյունանիստ՝ \(d^2=a^2+b^2+c^2\)</p>
+      </section>
+      <section>
+        <h3>Բուրգ</h3>
+        <p>\(S_{\text{կողմ}}=\dfrac12P\cdot l\) (կանոնավոր բուրգ, \(l\)՝ հարթագիծ)</p>
+        <p>\(S_{\text{լրիվ}}=S_{\text{կողմ}}+S_{\text{հիմք}},\quad V=\dfrac13S_{\text{հիմք}}\cdot h\)</p>
+      </section>
+    </div>
+  </details>
+
+  <div id="qs"></div>
+
+  <button class="go" id="go">Ուղարկել պատասխանները</button>
+  <div class="res" id="res">
+    <div class="ring" id="ring"><div id="score">0</div></div>
+    <h2 id="msg">Արդյունք</h2>
+    <p id="sub"></p>
+    <div class="chips" id="chips"></div>
+    <div class="tbreak" id="tbreak"></div>
+    <button class="next" id="next">Հաջորդ տարբերակը →</button>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
